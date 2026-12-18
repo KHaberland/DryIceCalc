@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Калькулятор расхода сухого льда</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dic-page">
+  <div class="dic" id="dic-app">
+    <header class="dic-header">
+      <div class="dic-langs" role="group" data-i18n-aria="langGroup">
+        <button type="button" class="dic-lang" data-set-lang="lv">LV</button>
+        <button type="button" class="dic-lang" data-set-lang="lt">LT</button>
+        <button type="button" class="dic-lang" data-set-lang="et">ET</button>
+        <button type="button" class="dic-lang" data-set-lang="en">EN</button>
+        <button type="button" class="dic-lang" data-set-lang="ru" aria-pressed="true">RU</button>
+      </div>
+      <h1 data-i18n="title">Калькулятор расхода сухого льда</h1>
+      <p class="dic-subtitle" data-i18n="subtitle">Расчёт потерь сухого льда при хранении и количества сухого льда для поддержания температуры в теплоизолированном контейнере.</p>
+    </header>
+
+    <div class="dic-modes" role="group" data-i18n-aria="modeGroup">
+      <button type="button" class="dic-mode" data-set-mode="storage" aria-pressed="true">
+        <span data-i18n="modeStorage">Хранение сухого льда</span>
+      </button>
+      <button type="button" class="dic-mode" data-set-mode="transport" aria-pressed="false">
+        <span data-i18n="modeTransport">Транспортировка</span>
+      </button>
+    </div>
+    <p id="dic-mode-hint" class="dic-hint dic-mode-hint"></p>
+
+    <form id="dic-form" novalidate>
+      <section class="dic-card">
+        <h2 data-i18n="sectionDimensions">Наружные размеры контейнера</h2>
+        <p class="dic-hint" data-i18n="hintDimensions">Внутренние размеры программа получает сама: из наружного размера вычитается удвоенная толщина изоляции.</p>
+        <div class="dic-dimensions">
+          <div class="dic-grid-3">
+            <div class="dic-field" data-field="lengthCm">
+              <label for="dic-length" data-i18n="length">Длина</label>
+              <div class="dic-control">
+                <input id="dic-length" name="length" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="120">
+                <span class="dic-unit" data-i18n="unitCm">см</span>
+              </div>
+            </div>
+            <div class="dic-field" data-field="widthCm">
+              <label for="dic-width" data-i18n="width">Ширина</label>
+              <div class="dic-control">
+                <input id="dic-width" name="width" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="90">
+                <span class="dic-unit" data-i18n="unitCm">см</span>
+              </div>
+            </div>
+            <div class="dic-field" data-field="heightCm">
+              <label for="dic-height" data-i18n="height">Высота</label>
+              <div class="dic-control">
+                <input id="dic-height" name="height" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="100">
+                <span class="dic-unit" data-i18n="unitCm">см</span>
+              </div>
+            </div>
+          </div>
+          <figure class="dic-schematic">
+            <svg viewBox="0 0 220 170" aria-hidden="true">
+              <polygon points="40,58 110,28 180,58 110,88" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"></polygon>
+              <polygon points="40,58 110,88 110,142 40,112" fill="#bbdefb" stroke="#1565c0" stroke-width="2"></polygon>
+              <polygon points="110,88 180,58 180,112 110,142" fill="#90caf9" stroke="#1565c0" stroke-width="2"></polygon>
+              <text x="110" y="22" text-anchor="middle" fill="#0d47a1" font-size="14" font-family="Segoe UI, sans-serif">L</text>
+              <text x="196" y="40" text-anchor="middle" fill="#0d47a1" font-size="14" font-family="Segoe UI, sans-serif">B</text>
+              <text x="24" y="92" fill="#0d47a1" font-size="14" font-family="Segoe UI, sans-serif">H</text>
+            </svg>
+            <figcaption data-i18n="schematicLabel">Схема наружных размеров</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="dic-card">
+        <h2 data-i18n="sectionInsulation">Теплоизоляция</h2>
+        <div class="dic-grid-2">
+          <div class="dic-field" data-field="material">
+            <label for="dic-material" data-i18n="material">Материал теплоизоляции</label>
+            <select id="dic-material" name="material">
+              <option value="hardFoam">Жёсткий пеноматериал</option>
+              <option value="polystyrene">Пенополистирол</option>
+            </select>
+          </div>
+          <div class="dic-field" data-field="thicknessCm">
+            <label for="dic-thickness" data-i18n="thickness">Толщина теплоизоляции</label>
+            <div class="dic-control">
+              <input id="dic-thickness" name="thickness" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="12">
+              <span class="dic-unit" data-i18n="unitCm">см</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dic-card">
+        <h2 data-i18n="sectionConditions">Условия</h2>
+        <div class="dic-grid-2">
+          <div class="dic-field" data-field="ambientTempC">
+            <label for="dic-ambient" data-i18n="ambient">Температура снаружи</label>
+            <div class="dic-control">
+              <input id="dic-ambient" name="ambient" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="20">
+              <span class="dic-unit" data-i18n="unitC">°C</span>
+            </div>
+          </div>
+          <div class="dic-field" data-field="internalTempC">
+            <label for="dic-internal" data-i18n="internal">Температура внутри</label>
+            <div class="dic-control">
+              <input id="dic-internal" name="internal" inputmode="decimal" autocomplete="off" spellcheck="false" value="-78" disabled>
+              <span class="dic-unit" data-i18n="unitC">°C</span>
+            </div>
+            <p id="dic-internal-hint" class="dic-hint" data-i18n="internalFixed">По методике хранения это температура сухого льда, поле не редактируется.</p>
+          </div>
+          <div class="dic-field" data-field="duration">
+            <label for="dic-duration" data-i18n="duration">Продолжительность</label>
+            <div class="dic-control">
+              <input id="dic-duration" name="duration" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="72">
+              <select id="dic-duration-unit" name="durationUnit">
+                <option value="hours" data-i18n="unitHours">часы</option>
+                <option value="days" data-i18n="unitDays">сутки</option>
+              </select>
+            </div>
+          </div>
+          <div class="dic-field" data-field="openings">
+            <label for="dic-openings" data-i18n="openings">Количество открываний</label>
+            <div class="dic-control">
+              <input id="dic-openings" name="openings" inputmode="numeric" autocomplete="off" spellcheck="false" value="0">
+            </div>
+          </div>
+          <div class="dic-field" data-field="safetyFactor">
+            <label for="dic-safety" data-i18n="safety">Коэффициент запаса</label>
+            <div class="dic-control">
+              <input id="dic-safety" name="safety" inputmode="decimal" autocomplete="off" spellcheck="false" value="1">
+            </div>
+            <p class="dic-hint" data-i18n="safetyHint">Умножает только теплоприток через стенки. В примерах Excel: хранение — 1, транспортировка — 2.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="dic-actions">
+        <button type="submit" class="dic-button dic-button-primary" data-i18n="calculate">Рассчитать</button>
+        <button type="reset" class="dic-button dic-button-secondary" data-i18n="reset">Сбросить</button>
+      </div>
+    </form>
+
+    <ul id="dic-errors" class="dic-messages dic-errors" role="alert" tabindex="-1" hidden></ul>
+    <ul id="dic-warnings" class="dic-messages dic-warnings" role="status" hidden></ul>
+
+    <section id="dic-result" class="dic-result" tabindex="-1" hidden>
+      <p class="dic-result-label" data-i18n="resultLabel">Расчётная потребность в сухом льде</p>
+      <p class="dic-result-value"><span id="dic-mass">—</span> <span class="dic-result-unit" data-i18n="unitKg">кг</span></p>
+      <p class="dic-result-note" data-i18n="resultIncluded">В цифру уже входит коэффициент запаса на теплоприток через стенки.</p>
+      <button type="button" id="dic-details-button" class="dic-details-button" aria-expanded="false" aria-controls="dic-details" data-i18n="detailsShow">Показать промежуточные расчёты</button>
+      <div id="dic-details" class="dic-details" hidden>
+        <dl id="dic-detail-list"></dl>
+      </div>
+    </section>
+
+    <section class="dic-card dic-safety">
+      <h2 data-i18n="safetyTitle">Ограничения и безопасное обращение</h2>
+      <ul>
+        <li data-i18n="safetySealed">Нельзя держать сухой лёд в герметичном контейнере: при сублимации растёт давление.</li>
+        <li data-i18n="safetyVent">Помещение, где находится сухой лёд, должно проветриваться.</li>
+        <li data-i18n="safetyCo2">Газообразный CO₂ тяжелее воздуха, может скапливаться у пола и вытеснять кислород.</li>
+        <li data-i18n="safetyFrost">Сухой лёд вызывает холодовые ожоги. Нужны защитные перчатки и щиток для глаз.</li>
+        <li data-i18n="safetyEstimate">Результат расчётный и зависит от фактических условий. Калькулятор не подтверждает безопасность перевозки, соблюдение температуры продукции и правила перевозки опасных грузов.</li>
+      </ul>
+      <p id="dic-sds" class="dic-sds" hidden>
+        <a id="dic-sds-link" href="" target="_blank" rel="noopener noreferrer" data-i18n="sds">Паспорт безопасности сухого льда (SDS)</a>
+      </p>
+    </section>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

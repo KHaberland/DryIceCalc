@@ -1,0 +1,10 @@
+{
+  "name": "dry-ice-calculator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Автономный калькулятор расхода сухого льда",
+  "scripts": {
+    "test": "node --test"
+  }
+}

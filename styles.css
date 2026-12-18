@@ -1,0 +1,385 @@
+/**
+ * Стили калькулятора. Все правила, кроме фона отдельной страницы,
+ * действуют только внутри .dic и не затрагивают остальной сайт.
+ */
+
+body.dic-page {
+  margin: 0;
+  background: #f5f8fc;
+  color: #1c2834;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+.dic {
+  --dic-primary: #1565c0;
+  --dic-primary-dark: #0d47a1;
+  --dic-text: #1c2834;
+  --dic-muted: #5c6b7a;
+  --dic-line: #d6e2ef;
+  --dic-card: #ffffff;
+  --dic-soft: #e3f2fd;
+  --dic-danger: #b42318;
+  --dic-danger-bg: #fdecea;
+  --dic-warn: #8a5a00;
+  --dic-warn-bg: #fff8e6;
+  --dic-warn-line: #f0d080;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+  color: var(--dic-text);
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+.dic,
+.dic * {
+  box-sizing: border-box;
+}
+
+.dic [hidden] {
+  display: none !important;
+}
+
+.dic-header h1 {
+  margin: 14px 0 8px;
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.2;
+  color: var(--dic-primary-dark);
+}
+
+.dic-subtitle,
+.dic-hint,
+.dic-result-note {
+  margin: 0;
+  color: var(--dic-muted);
+}
+
+.dic-langs,
+.dic-modes,
+.dic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dic-langs {
+  justify-content: flex-end;
+}
+
+.dic-lang,
+.dic-mode,
+.dic-button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.dic-lang {
+  border: 1px solid var(--dic-line);
+  background: var(--dic-card);
+  color: var(--dic-primary-dark);
+  border-radius: 999px;
+  padding: 6px 10px;
+  min-width: 44px;
+}
+
+.dic-lang[aria-pressed="true"] {
+  background: var(--dic-primary);
+  border-color: var(--dic-primary);
+  color: #fff;
+}
+
+.dic-modes {
+  margin-top: 18px;
+}
+
+.dic-mode {
+  flex: 1 1 220px;
+  text-align: left;
+  border: 1px solid var(--dic-line);
+  background: var(--dic-card);
+  color: inherit;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-weight: 600;
+}
+
+.dic-mode[aria-pressed="true"] {
+  background: var(--dic-soft);
+  border-color: var(--dic-primary);
+  box-shadow: inset 0 0 0 1px var(--dic-primary);
+  color: var(--dic-primary-dark);
+}
+
+.dic-mode-hint {
+  margin: 10px 0 0;
+}
+
+.dic-card {
+  background: var(--dic-card);
+  border: 1px solid var(--dic-line);
+  border-radius: 14px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.dic-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.dic-dimensions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 12px 16px;
+  align-items: center;
+}
+
+.dic-grid-3,
+.dic-grid-2 {
+  display: grid;
+  gap: 12px;
+}
+
+.dic-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dic-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 12px;
+}
+
+.dic-field {
+  min-width: 0;
+}
+
+.dic-field label,
+.dic-check {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.dic-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dic-control input,
+.dic-control select,
+.dic-field select {
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #c5d4e4;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.dic-control input {
+  flex: 1 1 auto;
+  width: 0;
+}
+
+.dic-control select {
+  flex: 0 1 46%;
+  width: auto;
+}
+
+.dic-field > select {
+  width: 100%;
+}
+
+.dic-unit {
+  flex: 0 0 auto;
+  color: var(--dic-muted);
+  min-width: 2.2rem;
+}
+
+.dic-field input:disabled {
+  background: #f3f6fa;
+  color: var(--dic-muted);
+}
+
+.dic-invalid input,
+.dic-invalid select {
+  border-color: var(--dic-danger);
+  background: #fff8f7;
+}
+
+.dic-control input:focus,
+.dic-control select:focus,
+.dic-field select:focus,
+.dic-button:focus-visible,
+.dic-mode:focus-visible,
+.dic-lang:focus-visible {
+  outline: 2px solid var(--dic-primary);
+  outline-offset: 2px;
+}
+
+.dic-schematic {
+  margin: 0;
+}
+
+.dic-schematic svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.dic-schematic figcaption {
+  margin-top: 4px;
+  text-align: center;
+  color: var(--dic-muted);
+  font-size: 0.92rem;
+}
+
+.dic-actions {
+  margin-top: 16px;
+}
+
+.dic-button {
+  flex: 1 1 180px;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-weight: 700;
+}
+
+.dic-button-primary {
+  border: 1px solid var(--dic-primary-dark);
+  background: var(--dic-primary);
+  color: #fff;
+}
+
+.dic-button-primary:hover {
+  background: var(--dic-primary-dark);
+}
+
+.dic-button-secondary,
+.dic-details-button {
+  border: 1px solid var(--dic-line);
+  background: #fff;
+  color: var(--dic-primary-dark);
+}
+
+.dic-messages {
+  margin: 14px 0 0;
+  padding: 12px 12px 12px 32px;
+  border-radius: 10px;
+}
+
+.dic-errors {
+  background: var(--dic-danger-bg);
+  color: var(--dic-danger);
+}
+
+.dic-warnings {
+  background: var(--dic-warn-bg);
+  border: 1px solid var(--dic-warn-line);
+  color: var(--dic-warn);
+}
+
+.dic-result {
+  margin-top: 14px;
+  padding: 18px 16px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid #bbdefb;
+  border-left: 6px solid var(--dic-primary);
+}
+
+.dic-result-label {
+  margin: 0;
+  color: var(--dic-muted);
+}
+
+.dic-result-value {
+  margin: 4px 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--dic-primary-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.dic-result-unit {
+  font-size: 0.5em;
+  font-weight: 600;
+}
+
+.dic-details-button {
+  margin-top: 12px;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.dic-details {
+  margin-top: 8px;
+}
+
+.dic-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 6px 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--dic-line);
+}
+
+.dic-row dt {
+  margin: 0;
+}
+
+.dic-row dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.dic-safety {
+  margin-top: 16px;
+}
+
+.dic-safety h2 {
+  margin-bottom: 8px;
+}
+
+.dic-safety ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.dic-safety li + li {
+  margin-top: 6px;
+}
+
+.dic-sds {
+  margin: 12px 0 0;
+}
+
+.dic-sds a {
+  color: var(--dic-primary-dark);
+}
+
+@media (max-width: 720px) {
+  .dic-dimensions,
+  .dic-grid-3,
+  .dic-grid-2,
+  .dic-row {
+    grid-template-columns: 1fr;
+  }
+
+  .dic-row dd {
+    text-align: left;
+  }
+
+  .dic-schematic {
+    max-width: 240px;
+  }
+}
